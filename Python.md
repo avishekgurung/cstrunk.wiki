@@ -34,10 +34,10 @@ print("Hi")
 Hellow World
 Hi
 ```		
-end=""	works only for python3 so make sure to run it in python3
+end=""	works only for python3 so make sure to run it with python3 command
 
 ##Interractive shell
-Giving the command "python3" or "python" allows us to enter the interractive shell of python.So if we quickly want to check some syntax or semantics,expressions, then rather than creating a file, writing the code and running it, we can simply run the command in the shell.
+Giving the command "python3" or "python" allows us to enter the interractive shell of python. So if we quickly want to check some syntax or semantics,expressions,etc  then rather than creating a file, writing the code and running it, we can simply run the command in the shell.
 	
 Python represents string as single quotes, "avishek" in interractive shell will display 'avishek'
 
@@ -60,7 +60,7 @@ So the proper way would be to perform some proper typecasting. So we can improve
 print(x+str(y))
 
 ##Numbers
-Numbers works like Javascript in Python. Simple operations like +,-,*,/ and % works as usual. Exponential is performed by using **, eg 2**3 gives 8. Operations involving integers and floatings will always result in float, eg. 2+2.333=4.333. Operations with multiple operators follow the simple rule of BODMAS. Other Math operations can be used directly, like pow(2,3) = 8. abs(-2.22) = 2.22. round(1.2) = 1 #in (python3), 1.0 in python. round(1.6) = 2
+Numbers works like Javascript in Python. Simple operations like +, -, *, / and % works as usual. Exponential is performed by using * *, eg 2**3 gives 8. Operations involving integers and floatings will always result in float, eg. 2+2.333=4.333. Operations with multiple operators follow the simple rule of BODMAS. Other Math operations can be used directly, like pow(2,3) = 8. abs(-2.22) = 2.22. round(1.2) = 1 #in (python3), 1.0 in python. round(1.6) = 2
 
 	If we want full list of mathematical functions then we need to import math module.
 	import math
@@ -121,26 +121,31 @@ Lets consider a string with its index:
 The default value of step is 1.
 Lets understand the concept clearly from example:
 
-s[0:3]
+s[0:3] = ?
 
 Here the start index is 0 so it starts from character 'a'. The end index is 3, and it ends up in character 's'. But by Rule 1,  we do not include 's', hence the result of the above expression is 'avi'. Like wise,
 
 s[1:4] = 'vis'
+
 s[3:6] = 'she'
 
-s[-4:-1]
+s[-4:-1] = ?
 
 Here, -4 denotes 4th element from last which is 's' and -1 denotes 1st element from the last which is 'k', so this expression plucks out the substring from 's' to 'k' without including 'k' (Rule 1), hence it gives 'she'
 
-s[-1:-4]
+s[-1:-4] = ?
 
-What should this give us? -1 gives us the last element 'k' and -4 gives us the 4th last element which is 's'. 'k' is the starting character whereas 's' is the ending character. So if we start travelling from 'k' towards forward direction then we do not any characters because the string ends. So there is no chance to travel from 'k' in the forward direction and reach 's'. Hence this expression will give us empty character ''. Therefore, s[-1:-4] = ''
+What should this give us? -1 gives us the last element 'k' and -4 gives us the 4th last element which is 's'. 'k' is the starting character whereas 's' is the ending character. So if we start travelling from 'k' towards forward direction then we do not any characters because the string ends. So there is no chance to travel from 'k' in the forward direction and reach 's'. Hence this expression will give us empty character ''. Therefore, s[-1:-4] = ' '
 
 Now the concept of Negative steps pops in. What if we give the step as -1? Giving the step as -1 will move towards reverse/backward direction, hence from 'k' to 's'. So it will pluck substring from 'k' to 's' and including 's' by Rule1. Hence s[-1:-4:-1] = 'keh'
 
 ###Rule 2(Rule of Defaults)
 
-The default value of step is always 1. When the step is +ve, the default value of start = 0 and end is length of the string. When the step is -ve, the default of start is the length of the string -1 and the end is "a step ahead of first element", meaning it will include the first element
+The default value of step is always 1. 
+
+When the step is +ve, the default value of start = 0 and end is length of the string.
+
+When the step is -ve, the default of start is -1 and the end is "a step ahead of first element", meaning it will include the first element. NOT ZERO
 
 If Rule 1 and Rule 2 is kept in mind, we can have a good reasoning for every slicing.
 
@@ -199,12 +204,13 @@ There are two types of boolean data types. They are True and False. True is deno
 True + 2 = 3
 True * 2 = 2
 True / 2 = 0.5
-True % 2 = True	
+True % 2 = True	in python3 and 1 in python
 ```
 Same for False (False % 2 = False). 
 
 The 'null' is represented by 'None' in python
- So these were the data types. Now lets look at few data structures:
+
+So these are the data types. Now lets look at few data structures:
 
 ##List
 List is analogous to array in Javascript that can take any type of data types. Eg:list = ["one","two",3,"four",5,"six"]
@@ -231,7 +237,7 @@ list = [1,2]
 list = list * 3
 here list = [1, 2, 1, 2, 1, 2]
 ```
-sort(list) sorts the list. It even sorts the list with strings
+list.sort() sorts the list in ascending order and list.sort(reverse=True) sorts the list in descending order. It even sorts the list with strings.
 
 ##Dictionaries
 Dictionary is analogous to object of Javascript.	
@@ -240,7 +246,7 @@ dict = {'name':'Avishek','sal':222.33}
 dict['name'] gives me 'Avishek'
 ```
 ##Tuples
-Tuple is very much similar to List. Except for the fact that Tuple is immutable object, that means everytime we change the tuple, a new copy of it is created. So its little less efficient as compared to list. We add data into tuple with parenthesis. t = (1,2,3,4,5)
+Tuple is very much similar to List. Except for the fact that Tuple is an immutable object, meaning every time we change a tuple, a new copy of it is created. So its little less efficient as compared to list. We add data into tuple with parenthesis. t = (1,2,3,4,5)
 
 All other operations are same as that of list.
 
@@ -291,8 +297,9 @@ age = int(input("Enter your age: "))
 ```
 ##MAKING DECISIONS
 ###Binary operators (Relational Operators): 
+```
 >	<	>=	<=	!=	==	
-
+```
 ###Logical Operators (Boolean Operators):
 * And operator is represented by 		'and'
 * OR operator is represented by 		'or'
@@ -310,15 +317,13 @@ count-=1	which is same as count = count - 1
 The IF statement in python is as follows:
 ```
 if relational_expression:
-	#statement1
-        #statement2
+	#statement
 ```
 ###ELSE statement:
 The ELSE statement in python is as follows:
 ```
 if relational_expression:
 	#statement1
-        #statement2
 else:
 	#statement3
 	#statement4	
@@ -343,12 +348,12 @@ While loops
 	while relation_expression:
 		#statements
 ```
-continue and break statements are used as any other programming languages
+**continue** and break **statements** are used as any other programming languages
 
 ###For loops
 We can use for loops to iterate through list (also strings), tuples, dictionaries and files. Lets see them one by one in detail.
 
-List
+**List**
 
 Iterating through the list and iterating through the string is the same. Lets assume one list --> list = ['apple','orange','guava','liches','oranges']
 
@@ -379,7 +384,7 @@ for index in range(len(arr)-1,-1,-1):
 ```
 ** We can iterate through the strings in the similar way.Tuples can also be iterated in the same way as list.
 
-###Dictionaries
+**Dictionaries**
 We can iterate through the dictionaries to get both the key and value.
 
 ```
@@ -395,7 +400,7 @@ for key in person:
 	print(person[key])	
 ```
 	
-Files
+**Files**
 ```	
 for line in open('filename with extension'):
 	print(line,end="")					
@@ -413,6 +418,7 @@ print(isfile) #True or False
 ```
 
 * 2. Write data into the file
+
 First we need to open the file with either 'w' write mode or 'a' append mode. If we open the file in 'w' mode then if the file is not present then a new file will be created and if the file is already present, then it overwrites the content of the existing file. So we need to be careful as the old file data can be lost. But if we open the file in 'a' mode and if the file exists, then the content gets appended. If file does not exists then we can do nothing.
 
 ```
@@ -422,16 +428,18 @@ outputFile.write('some content')
 outputFile.write('some other content')
 ```
 * 3. Reading data from the file
+
 We need to open the file in 'r' read mode now.
+
+Using **While loop:**
 ```
-While loop:
 	inputFile = open('filename.ext','r')
 	line = inputFile.readline()
 	while(line): #until line is not empty
 	print(line)
 	line = inputFile.readline()
 ```
-For loop:	
+Using **For loop:**
 ```
 for line in open('filename with extension'): #no read mode required
 	print(line,end="")
@@ -458,13 +466,14 @@ In the above loop, at low level, an iterator is generated that first points to t
 		'school':'St Jospeh',
 		'city':'Bangalore'
 	}
-
 	iterator = iter(dict)
 	print(iterator.__next__())
 	print(next(iterator))
 ```
 
 ##LIST COMPREHENSIONS
+In list comprehensions, we skip the traditional way of manipulating list(array) but we adopt a short way provided by Python. Eg.
+
 list = [1,2,3,4,5]. Say we want to add 5 to every element of the list, then we normally do it as follows:
 ```
 	for index in range(len(list)):
@@ -482,6 +491,9 @@ Likewise, say we want to convert every element of the list to uppercase.
 	words = ['hellow','sir','how','are','you']
 	words = [word.upper() for word in words]
 	print(words) #converts all words to Uppercase
+```
+Similarly, fetching only the even elements from the list.
+```
 	list = range(1,100) #generates a list from 1 to 99 in python
 	#python3 its list = list(range(1,100))
 	list = [element for element in list if element % 2 == 0]
@@ -505,7 +517,7 @@ Prototype:
 		#statements and operations
 		return 'some_value'
 ```
-We cannot have different functions with same name. So function overloading is not supported here. Doing so will overwrite the old function with the latest written function. Like in Javascript, we can assign function to a 
+We cannot have different functions with same name. So **function overloading** is not supported here. Doing so will overwrite the old function with the latest written function. Like in Javascript, we can assign function to a 
 variable and use that variable as a function.
 ```
 	def factorial(num):
@@ -516,7 +528,7 @@ variable and use that variable as a function.
 	fact(3) #gives factorial of 3	
 ```
 ###Anonymous function:
-A function without any name is called Anonymous function. It basically means some lambda function. Lets see a function that returns a square of a number.
+A function without any name is called Anonymous function. It basically means some **lambda** function. Lets see a function that returns a square of a number.
 ```
 	def square(number):
 		return number * number
@@ -528,7 +540,7 @@ The anonymous function of this function can be written as follows:
 	sum = lambda x,y:x+y
 	print(sum(x+y))
 ```
-here x means the parameter and x*x is the operation that is performed and returned. Anonymous function can only contain an expression.
+here x means the parameter and x*x is the operation that is performed and returned. **Anonymous function can contain only ONE expression**.
 
 ##HIGHER ORDER FUNCTIONS
 There are three higher order functions and they are 
@@ -547,10 +559,13 @@ This function takes two arguments: the name of the function and the list. It app
 	squaredNumbers = list(map(square,numbers))	
 	print(squaredNumbers)
 ```
-Another short way using anonymous function. map(lambda x:x**x,list)ss
+Another short way using anonymous function. 
+```
+map(lambda x:x**x,list)
+```
 
 ###2. filter()
-This function takes the first argument as function and the second argument as list. So the filter applies the function to all the elements of the list and returns only those elements that satisfies the function. So this function must always return some boolean Eg.
+This function takes the first argument as function and the second argument as list. So the filter applies the function to all the elements of the list and returns only those elements that satisfies the function. So this **function must always return some boolean value** Eg.
 ```
 	def even(number):
 		if number % 2 == 0:
@@ -593,7 +608,7 @@ The concept of scope is very simple and similar to other programming languages. 
 ```
 Any variable inside a function is considered local by that function. So to get the value of global variable,we declare the variable inside function with 'global' keyword.
 
-	Eg. global var_name
+	Eg. global global_var_name
 
 #MODULES
 Modules are the libraries that we use. We use them by importing them. We can create user defined module too. We just need to create them and import them to use in our existing program.	
@@ -612,7 +627,7 @@ The name of the file needs to be kept same as that of name of the module. Exampl
 #Object Oriented Programming
 
 ##Class
-* 1. The name of the class always starts with upper case.
+* 1. The name of the class always starts with upper case (not a rule but a convention).
 * 2. We need not define the attributes of the class explicitly. We can go ahead declaring the constructor of the class.
 * 3. The constructor of the class is the special method with the name __init__()
 * 4. The first parameter of the constructor or any other method of the class is 'self' always.
