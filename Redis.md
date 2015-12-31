@@ -1,5 +1,7 @@
 # Intro
-Redis is an open source, advanced key-value store and a serious solution for building high-performance, scalable web applications.
+Redis is an open source, advanced key-value data store and a serious solution for building high-performance, scalable web applications. I used Redis to connect two applications together for chat. 
+
+Redis is a key value data store, but its not like a traditional key-value data store where the values are only Strings. But in redis, the values can be complex data structures. So in Redis we have keys whose values can be different data structures like string, list, hash, set, sorted set etc. 
 
 # Installation and Check
 Installation can be done by following any tutorial in the net.
@@ -17,6 +19,107 @@ Eg,
 SET person 'Avishek Gurung'
 GET person --> gives 'Avishek Gurung'
 ```
+
+# DATA STRUCTURES in REDIS
+These are the data structures that are supported in redis:
+
+## Strings
+The string is the simplest value a 'value of a key' can have in Redis. Since keys are always strings in Redis, so its like mapping strings with strings.
+
+```
+SET firstname "Avishek"
+SET lastname "Gurung"
+GET firstname --> gives me Avishek
+GET lastname --> gives me Gurung
+```
+
+## LIST
+List is one of the data type in Redis. Here, the value of the key will be List. List is simply a lists of strings which are sorted by insertion order. We can add elements to the beginning(left) of the List or to the end(right) of the List. So we can use list either as a queue or a stack.
+
+Inserting element into the head/left is done by **LPUSH** and inserting element at the tail/right is done by **RPUSH**. Likewise, removing element from the head/left is done by **LPOP** and removing element from the tail/right is done by **RPOP**. Viewing the elements of the list is done by 
+
+**LRANGE** list-name(key) start end
+
+The start represents the start element and end represents the end element. So it will display all the element from start to end(including end element). The last element is represented by -1, 2nd last by -2 and so on. So in order to view all the elements of the list, we use 
+```
+LRANGE list_name 0 -1
+```
+Example of using list
+```
+LPUSH fruits apple #inserts apple
+LPUSH fruits mango #inserts mango at top
+RPUSH fruits orange #inserts orange at botton
+RPUSH
+LRANGE fruits 0 -1 #mango -- apple -- orange --  grapes
+LRANGE fruits 0 1 #mango -- apple
+LRANGE fruits 2 -2 #orange
+LPOP fruits #removes mango
+RPOP fruits #removes grapes
+```
+
+Popping out even if the list is empty gives us "nil"
+
+**RPOPLPUSH**
+
+The syntax of this command is 
+```
+RPOPLPUSH source destination 
+```
+where source and destination are lists.
+This command pulls put the last element from the source and puts it into the head of the destination.
+
+Redis is significantly used to push message into the producer, and then pop message from  this producer and deliver it to the consumer, where the consumer processes the message.
+
+But why should we use RPOPLPUSH command when simple messaging queue can be obtained by using RPUSH/LPUSH and RPOP/LPOP.
+
+**REASON**: RPOPLPUSH provides us the reliable queue.
+Lets say when the consumer just receives the message and the network is down or the consumer crashes then the message could be lost. But what RPOPLPUSH does is, the moment consumer receives the message, it puts the message into the processing list at the same time. Hence, we can get message from the processing list. RPOPLPUSH uses LREM command to remove message from the queue.
+
+Another significance of RPOPLPUSH is the circular list.
+Using RPOPLPUSH with the same source and destination, allows us to iterate through the list. So if there are multiple clients adding messages to the list, this command will help us to iterate the list from different clients where he/she will be able to view the updated list.
+
+Eg: Open few clients, add different elements into the list from different clients and use RPOPLPUSH listname listname to iterate through the list.
+
+##HASH
+Here, the value of a key will be a **hash**. Meaning, we have a string representing the key. The value of this key will be a **hash**. To add one key-value at a time, we use **HSET**. To fetch one value at a time, we use **HGET**. If we want to add multiple key-values we is **HMSET** and to fetch mutiple values, we use **HMGET**. And to fetch all the key value pair we use HMGETALL.
+
+So here are the syntax and example of all. Lets say we have key called 'person'. For this key, we will store a hash.
+```
+HSET person name 'Avishek Gurung' #for person, we are storing key(name) and value('Avishek Gurung')
+HGET person name # 'Avishek Gurung'
+HMSET person age 22 salary 123.45 
+HMGET person age salary # 22 and 123.45
+HGETALL # fetches all the key and values of 'person'
+```
+
+##SET
+Here, the value of a key will be a **set**. Meaning, we have a string representing the key. The value of this key will a **SET**. The set follows its generic behaviour like, the insertion order is not guarranteed and it has only unique elements(no duplicate elements).
+```
+SADD numbers 1 2 3 # adds 1 2 and 3
+SADD numbers 1 2 3 4 # adds only 4
+SADD numbers 2 # adds nothing
+SMEMBERS numbers #gets all the members of the set
+```
+##SORTED SET
+Here, the value of a key will a **sorted set**. Meaning, we a string representing the key. The value of this key will be a **sorted set**. We add an element to the set along with the score of the element. And the elements are then stored based on their score. Hence, the name sorted set.
+```
+ZADD toppers 3 'Manoj KC'
+ZADD toppers 2 'Sanjoy Shukla'
+ZADD toppers 1 'Avishek Gurung'
+ZRANGE toppers 0 -1 # will give me names which are sorted based on the scores of the students
+ZRANGE toopers 0 -1 WITHSCORES #gives me sorted names with scores
+```
+
+So these are the basic data structures. Redis is vast that can be used for **clustering** etc. So far, we have just touched the basic of redis.
+
+## COMMANDS
+KEYS *  ---- gets all the list and sets and other data structures
+
+**DEL** datastructure_name //Deleting the datastructure list,set etc
+
+**FLUSH DB** - Deletes all the keys(datastructure) of redis
+
+**TYPE** datastructure_name //Finding the type of datastructure
 
 # Pub/Sub in redis
 The publish and subscribe message paradigm in redis is implemented by **PUBLISH**, **SUBSCRIBE** and **UNSUBSCRIBE**. The significance of pub/sub paradigm is that the publishers(senders) are not programmed to send a message to a particular receiver. Rather the sent messages are classified into 'channels'(categories). And anyone who shows interest into the channel will receive the messages. This decoupling of publishers and subscribers (senders and receivers) gives greater scalability and better network topology.
@@ -43,93 +146,7 @@ Example:
 * 4. PUBLISH names 'Avishek Gurung'
 When the above step is performed, the 1st terminal receives a message.
 
-# DATA STRUCTURES in REDIS
-## LIST
-List is one of the data type in Redis. List is simply a lists of strings which are sorted by insertion order. We can add elements to the beginning(left) of the List or to the end(right) of the List. 
-
-Inserting elements into the list say "org".
-```
-LPUSH org "google"
-LPUSH org "amazon"
-LPUSH org "microsoft"
-```
-```
-LRANGE org 0 -1 gives
-```
-Output
-```
-	"microsoft"
-	"amazon"
-	"google"
-```
-
-**LPUSH** always pushes the element at the beginning of the list, like stack.
-
-**RPUSH** org "vizury" //This command RPUSH pushes the element at the end of the list
-so LRANGE org 0 -1 gives
-
-	"microsoft
-	"amazon"
-	"google"
-	"vizury"
-
-Likewise, we can pop out elements from the list. Either from the beginning or from the end.
-Example: 
-```
-	LPOP org // removes the top element from the list
-	RPOP org //removes the last element from the list	
-```
-So we see that, we use the above commands to make the list either like a queue or a stack.
-Popping out even if the list is empty gives us "nil"
-
-**LRANGE**
-
-This command is used to display the elements of the list. The command takes three arguements. LRANGE students 0 -1
-The first argument is the name of the list. The second element is the index of the starting element. The third argument is the index of the last element. So all the elements between these given indexes will be displayed.
-
-Lets say we a list with the name "names" as follows:
-```
-0 : "avi"
-1 : "jacob"
-2 : "ballu"
-3 : "Jason"
-```
-"LRANGE names 0 1" will give us "avi" and "jacob" since these two names are present from index 0 to index 1.
-
-"LRANGE names 0 0" will give me only "avi"
-
-"LRANGE names 0 2" will give "avi","jacob" and "ballu"
-
-The "-1" in third argument represents the last element of the list. So
-"LRANGE names 0 -1" will fetch elements from the beginning of the list to the end of the list.
-Likewise "-2" represents the second last element and so on.
-
-So "LRANGE names 1 -2" will start displaying element from index 1 till the second last element. So in this case, it represents "jocab" and "ballu"
-
-If no proper index are provided then, it does not return error but it returns an empty list.
-
-**RPOPLPUSH**
-
-The syntax of this command is 
-```
-RPOPLPUSH source destination 
-```
-where souce and destination are lists.
-This command pulls put the last element from the source and puts it into the head of the destination.
-
-Redis is significantly used to push message into the producer, and then pop message from  this producer and deliver it to the consumer, where the consumer processes the message.
-
-But why should we use RPOPLPUSH command when simple messaging queue can be obtained by using RPUSH/LPUSH and RPOP/LPOP.
-
-**REASON**: RPOPLPUSH provides us the reliable queue.
-Lets say when the consumer just receives the message and the network is down or the consumer crashes then the message could be lost. But what RPOPLPUSH does is, the moment consumer receives the message, it puts the message into the processing list at the same time. Hence, we can get message from the processing list. RPOPLPUSH uses LREM command to remove message from the queue.
-
-Another significance of RPOPLPUSH is the circular list.
-Using RPOPLPUSH with the same source and destination, allows us to iterate through the list. So if there are multiple clients adding messages to the list, this command will help us to iterate the list from different clients where he/she will be able to view the updated list.
-
-Eg: Open few clients, add different elements into the list from different clients and use RPOPLPUSH listname listname to iterate through the list.
-
-# Source
+# Sources
 REDIS (http://redis.io/topics/quickstart)
 
 Installation and running
@@ -142,41 +159,3 @@ redis-3.0.3/src/redis-server
 
 Starting redis client
 redis-cli
-
-# COMMANDS
-**KEYS ***  ---- gets all the list and sets and other data structures
-
-**DEL** datastructure_name //Deleting the datastructure list,set etc
-
-**FLUSH DB** - Deletes all the keys(datastructure) of redis
-
-**TYPE** datastructure_name //Finding the type of datastructure
-
-**ZADD** setName number value
-Eg: 
-```
-        ZADD setName 1 "one"
-	ZADD setName 3 "three"
-	ZADD setName 2 "two"
-```	
-	Will add elements in the set with "setName" but in the sorted order with respect to the key.
-
-**ZRANGE** setName 0 -1
-
-So ZRANGE setName 0 -1 will give me
-```
-one
-two
-three
-``` 
-which are sorted based on the keys(also called as scores)
-
-Like wise:
-**ZRANGE** setName 0 -1 WITHSCORES will give us the values along with the scores.
-
-**ZRANGE** setname value
-Eg: ZREM setName "two"
-
-**SMEMBERS** set_name //viewing the members of set
-
-**HGETALL** hash_name // viewing all the key values of hash
