@@ -204,7 +204,8 @@ On emit, we have kept the name of the queue as blank(routing_key param) and on e
 ```
 result = channel.queue_declare(exclusive=True)
 #result contains all the attributes of the queue created
-``` And exclusive = True will destroy the queue once the consumer is disconnected.
+``` 
+And exclusive = True will destroy the queue once the consumer is disconnected.
 
 We need to bind the exchange and the queue together.
 Now while receiving we fetch information from queue, so we are using queue_name in the basic_consume method.
