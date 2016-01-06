@@ -1,6 +1,6 @@
 #Introduction
 
-RabbitMQ is a message broker. It ideally acts like a real life broker. It takes a message from one program and delivers it to the other program. Few terminologies needs to be kept in mind:
+RabbitMQ is a **message broker**. It ideally acts like a real life broker. It takes a message from one program and delivers it to the other program. Few terminologies needs to be kept in mind:
 
 **Producer**:  is a program that produces a message.
 
@@ -12,7 +12,7 @@ The producer will pass the information to the queue. The RabbitMQ delivers the m
 
 ##Significance of RabbitMQ
 
-1. **Cross App Communication:** The producer, the queue and the consumer does not have to reside in a same machine. Thats what is the significance of RabbitMQ. It allows us to integrate different applications built in different platforms residing at different machines. (Best to build chat applications like I build)
+1. **Cross App Communication:** The producer, the queue and the consumer does not have to reside in a same machine. Thats what is the significance of RabbitMQ. Applications built in different platforms residing at different machines can communicate with one another through RabbitMQ. (Best to build chat applications like I build)
 
 1. **Load Balancing:** The task can be distributed among different workers concurrently thus helping us on balancing the load. So large number of task can be distributed and done parallely.
 
@@ -157,16 +157,16 @@ So this is done by prefetch_count. We normally keep its value 1 so that only whe
 
 
 #PUBLISH and SUBSCRIBE
-So far, we have gone through how to send and receive message by sending them in a queue. But the core Model of RabbitMQ is that, we never send message to the queue directly as already specified before. 
+So far, we have gone through how to send and receive message by sending them in a queue. But the core Model of RabbitMQ is that, we never send message to the queue directly as already specified before. We use **exchange**. 
 
-An exchange is like a layer between the producer and the queue/s. The producer should just send a message to the **exchange**, specifying the queue/s and just leave it. It should not worry whether the messages are delivered or not, it should not also worry who the consumer/s are. This is the main model of RabbitMQ.
+An exchange is like a layer between the producer and the queue/s. The producer should just send a message to the **exchange**, specifying the queue/s and that's all. It should not worry whether the messages are delivered or not, it should not also worry who the consumer/s are. This is the main model of RabbitMQ.
 
 ```				
 					|------Q-------C
 P -------- X -------|
 					|------Q-------C	
 ```
-Please see the diagram carefull. Whereas the producer sends the message the exchange and exchange sends it to the queue. The consumer receives the message from the queue and not from the exchange.
+Please see the diagram carefully. Whereas the producer sends message to exchange and exchange sends it to the queue. The consumer receives the message from the queue and not from the exchange.
 
 File: emit.py
 ```
@@ -210,7 +210,7 @@ result = channel.queue_declare(exclusive=True)
 And exclusive = True will destroy the queue once the consumer is disconnected.
 
 We need to bind the exchange and the queue together.
-Now while receiving we fetch information from queue, so we are using queue_name in the basic_consume method.
+Now while receiving we fetch the information from the queue, so we are using queue_name in the basic_consume method.
 
 The implementation of pub/sub using exchange type=direct is an exercise.
 
