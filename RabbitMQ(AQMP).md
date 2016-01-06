@@ -212,7 +212,43 @@ And exclusive = True will destroy the queue once the consumer is disconnected.
 We need to bind the exchange and the queue together.
 Now while receiving we fetch the information from the queue, so we are using queue_name in the basic_consume method.
 
-The implementation of pub/sub using exchange type=direct is an exercise.
+The implementation of pub/sub using exchange type=direct is done here.
+
+File: producer.py
+```
+import pika
+
+connection = pika.BlockingConnection(pika.ConnectionParameters(host='localhost'))
+channel = connection.channel()
+channel.queue_declare('chatQueue')
+channel.exchange_declare(exchange='chatExchange',type='direct')
+channel.basic_publish(exchange='chatExchange',routing_key='chatQueue',body='Hellow World')
+```
+
+File: consumer.py
+```
+import pika
+
+connection = pika.BlockingConnection(pika.ConnectionParameters(host='localhost'))
+channel = connection.channel()
+queue = 'chatQueue'
+channel.queue_declare(queue)
+
+def callback(ch,method,properties,body):
+	print(body)
+channel.queue_bind(exchange='chatExchange',queue='chatQueue')	
+channel.basic_consume(callback,queue=queue,no_ack=True)	
+channel.start_consuming()
+```
+**Imp**
+Its necessary to keep **no_ack=True**, because if we remove this parameter then, the acknowledgement will be True by default. So every time, the consumer gets the message, it must return an acknowledgement by using the line
+```
+ch.basic_ack(delivery_tag=method.delivery_tag)
+```
+in the callback method. And if we do not have this line, then RabbitMQ thinks that the message did not reach the consumer so it will again put them in the queue. So if stop the consumer and run it, all the messages that was sent before will appear. 
+
+So in order to avoid that, we either return an acknowledgement from the callback function or set **no_ack** flag as True. 
+
 
 #Command Lines
 sudo rabbitmqctl list_queues
