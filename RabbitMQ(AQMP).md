@@ -1,22 +1,24 @@
 #Introduction
 
-RabbitMQ is a message broker. It ideally acts like a real life broker. It takes a message from one program and delivers it to other program. Few terminologies needs to kept in mind:
+RabbitMQ is a message broker. It ideally acts like a real life broker. It takes a message from one program and delivers it to the other program. Few terminologies needs to be kept in mind:
 
-**Producer**: Producer is a program that produces a message.
-**Queue**: Queue is a storage or a buffer(infinte) that stores the message. Queue resides inside RabbitMQ.
-**Consumer**: Consumer is a program that receives the message.
+**Producer**:  is a program that produces a message.
+
+**Queue**:  is a storage or a buffer(infinte) that stores the message. Queue resides inside RabbitMQ.
+
+**Consumer**:  is a program that receives the message.
 
 The producer will pass the information to the queue. The RabbitMQ delivers the message to the consumer. Thats it!
 
 ##Significance of RabbitMQ
 
-1. **Cross App Integration:** The producer, the queue and the consumer does not have to reside in a same machine. Thats what is the significance of RabbitMQ. It allows to integrate different applications built in different platforms at different machines. (Best to build chat applications like I build)
+1. **Cross App Communication:** The producer, the queue and the consumer does not have to reside in a same machine. Thats what is the significance of RabbitMQ. It allows us to integrate different applications built in different platforms residing at different machines. (Best to build chat applications like I build)
 
-1. **Load Balancing:** The task can be distributed among different workers concurrently thus helping us on balancing the load. So large number of task can be distributed and done paralally.
+1. **Load Balancing:** The task can be distributed among different workers concurrently thus helping us on balancing the load. So large number of task can be distributed and done parallely.
 
 1. **Data Persistence:** The information sent across the network persists and are not lost easily (even if the RabbitMQ server is down).
 
-RabbitMQ uses Advance Messaging Queue Protocol(AMQP). There are different clients of RabbitMQ for different languages. Pika is the one for Python.
+RabbitMQ uses Advance Messaging Queue Protocol(AMQP). There are different clients of RabbitMQ for different languages. **Pika** is the one for Python.
 
 ##Installation
 We can simply download the debian file from the 'https://www.rabbitmq.com/download.html' and run it. To install pika, we can simply run the command using pip(Python Package Index):
@@ -78,12 +80,12 @@ At the consumer side, we establish a connection as in producer. We again declare
 Then we use basic_consume to listen to the particular queue. The start_consuming method goes on listening to the queue.
 
 **Try This**
-Run the producer progran for 4 times while the consumer program is not running. Now look into the RabbitMQ Interface into the 'queues' tab. In the 'queued message' section, you will see that there are 4 messages that are queued. 
+Run the producer program for 4 times while the consumer program is not running. Now look into the RabbitMQ Interface into the 'queues' tab. In the 'queued message' section, you will see that there are 4 messages that are queued. 
 
 Now after sometime, run the consumer program. You will receive all the messages that was sent earlier. So we see that the **messages are not lost and are retained.**
 
 #Work Queues 
-Here we will understand the importance of RabbitMQ and how the load balancing is done and how make the data perists even if the servers are down.
+Here we will understand the importance of RabbitMQ and how the load balancing is done and how to make the data persists even if the servers are down.
 
 Lets say that to process a word with one '.' will take 1 second to process, two '.'s takes 2 second to process and so on. Eg avi. -> 1s, gur... -> 3s etc.
 
@@ -198,7 +200,7 @@ channel.basic_consume(callback,queue=queue_name,no_ack=True)
 channel.start_consuming()
 ```
 
-There are different type of exchange like direct,fanout,headers and topic. The fanout exchange will put the message to all the queues, the direct will pass the message only to the particular queue mentioned.
+There are different type of exchange like  **direct,fanout,headers** and **topic**. The fanout exchange will put the message to all the queues, the direct will pass the message only to the particular queue mentioned.
 
 On emit, we have kept the name of the queue as blank(routing_key param) and on emit, we declare queue with exclusive = True. Here, we are not definning some permanent queues. We just want to create a random queue, whose name will be automatically set by the RabbitMQ.
 ```
